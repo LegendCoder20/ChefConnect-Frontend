@@ -17,7 +17,7 @@ export const recipeCategories = [
   {
     recipeCategory: "chinese",
     image:
-      "https://e0.pxfuel.com/wallpapers/117/490/desktop-wallpaper-chinese-food-food-hq-chinese-food-2019-chinese-restaurant.jpg",
+      "https://i.pinimg.com/474x/00/fe/0d/00fe0d0fd42eb185180e0c0ef05a2bf1.jpg",
   },
   {
     recipeCategory: "colombian",
@@ -66,7 +66,7 @@ export const recipeCategories = [
   {
     recipeCategory: "italian",
     image:
-      "https://w0.peakpx.com/wallpaper/640/20/HD-wallpaper-pizza-curry-delicious-food-india-italian-food-red-spicy-street-food.jpg",
+      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2_y-0B2B8XGD5hKNatj0waM-QEZFMdbQM32lbOcHni5ILp0D575n6ntQ&s=10",
   },
   {
     recipeCategory: "japanese",

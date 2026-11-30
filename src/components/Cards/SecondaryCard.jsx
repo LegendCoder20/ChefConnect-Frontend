@@ -1,4 +1,4 @@
-import React, {useState, useEffect} from "react";
+import React, {useState, useEffect, useCallback, useRef} from "react";
 import {Link, useParams} from "react-router-dom";
 import axios from "axios";
 
@@ -59,13 +59,44 @@ function SecondaryCard() {
         recipe.user.username.toLowerCase().includes(searchRecipe.toLowerCase()))
   );
 
-  const handleError = (message) => {
+  const toastTimerRef = useRef(null);
+
+  const handleError = useCallback((message) => {
     setErrorMessage(message);
     setToastVisible(true);
-    setTimeout(() => {
+    if (toastTimerRef.current) {
+      clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = setTimeout(() => {
       setToastVisible(false);
     }, 3000);
-  };
+  }, []);
+
+  const handleLikeSuccess = useCallback((recipeId, data) => {
+    setLikedRecipes((prev) => ({...prev, [recipeId]: true}));
+    setLikesCount((prev) => ({...prev, [recipeId]: data.likesCount}));
+    if (typeof data.dislikeCount !== "undefined") {
+      setDislikedRecipes((prev) => ({...prev, [recipeId]: false}));
+      setDislikeCount((prev) => ({...prev, [recipeId]: data.dislikeCount}));
+    }
+  }, []);
+
+  const handleDislikeSuccess = useCallback((recipeId, data) => {
+    setDislikedRecipes((prev) => ({...prev, [recipeId]: true}));
+    setDislikeCount((prev) => ({...prev, [recipeId]: data.dislikeCount}));
+    if (typeof data.likesCount !== "undefined") {
+      setLikedRecipes((prev) => ({...prev, [recipeId]: false}));
+      setLikesCount((prev) => ({...prev, [recipeId]: data.likesCount}));
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current) {
+        clearTimeout(toastTimerRef.current);
+      }
+    };
+  }, []);
 
   return (
     <React.Fragment>
@@ -131,7 +162,11 @@ function SecondaryCard() {
                       <LikeButton
                         recipeId={recipe._id}
                         liked={likedRecipes[recipe._id] || false}
-                        likesCount={likesCount[recipe._id] || recipe.likesCount}
+                        likesCount={
+                          likesCount[recipe._id] !== undefined
+                            ? likesCount[recipe._id]
+                            : recipe.likesCount
+                        }
                         setLiked={(value) =>
                           setLikedRecipes((prev) => ({
                             ...prev,
@@ -144,13 +179,18 @@ function SecondaryCard() {
                             [recipe._id]: value,
                           }))
                         }
+                        onLikeSuccess={(data) =>
+                          handleLikeSuccess(recipe._id, data)
+                        }
                         setError={handleError}
                       />
                       <DislikeButton
                         recipeId={recipe._id}
                         disliked={dislikedRecipes[recipe._id] || false}
                         dislikeCount={
-                          dislikeCount[recipe._id] || recipe.dislikeCount
+                          dislikeCount[recipe._id] !== undefined
+                            ? dislikeCount[recipe._id]
+                            : recipe.dislikeCount
                         }
                         setDisliked={(value) =>
                           setDislikedRecipes((prev) => ({
@@ -163,6 +203,9 @@ function SecondaryCard() {
                             ...prev,
                             [recipe._id]: value,
                           }))
+                        }
+                        onDislikeSuccess={(data) =>
+                          handleDislikeSuccess(recipe._id, data)
                         }
                         setError={handleError}
                       />
