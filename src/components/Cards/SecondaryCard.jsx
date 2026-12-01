@@ -33,12 +33,13 @@ function SecondaryCard() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const API_URL = "http://localhost:5000/api/recipes";
+        const API_URL =
+          "https://chefconnect-backend-z065.onrender.com/api/recipes";
         const response = await axios.get(API_URL);
         setAllRecipes(response.data.recipes);
         console.log(
           response.data.recipes[0].likesCount,
-          "Likes Count from Secondary Page"
+          "Likes Count from Secondary Page",
         );
       } catch (error) {
         console.error("Error fetching data:", error);
@@ -56,7 +57,9 @@ function SecondaryCard() {
     (recipe) =>
       recipe.category === category &&
       (recipe.dishName.toLowerCase().includes(searchRecipe.toLowerCase()) ||
-        recipe.user.username.toLowerCase().includes(searchRecipe.toLowerCase()))
+        recipe.user.username
+          .toLowerCase()
+          .includes(searchRecipe.toLowerCase())),
   );
 
   const toastTimerRef = useRef(null);
@@ -111,7 +114,7 @@ function SecondaryCard() {
             <input
               type="text"
               placeholder={`Search for ${capitalizeFirstLetterOfEachWord(
-                category
+                category,
               )} Country Recipe... `}
               className="w-full sm:w-[450px] pl-10 sm:pl-16 h-10 text-lg sm:text-2xl border-2 border-gray-200 shadow-sm bg-white text-black rounded focus:outline-none bg-no-repeat bg-[url('https://www.nicepng.com/png/detail/5-55201_search-icon-png-grey.png')] bg-[length:20px] bg-[position:10px_center] sm:bg-[position:20px_center]"
               onChange={hSearchRecipeName}

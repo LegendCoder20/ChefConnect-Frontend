@@ -35,12 +35,12 @@ function DislikeButton({
           return;
         }
         const response = await axios.get(
-          `http://localhost:5000/api/users/recipe/dislike/${recipeId}`,
+          `https://chefconnect-backend-z065.onrender.com/api/users/recipe/dislike/${recipeId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
             },
-          }
+          },
         );
         if (isMounted) {
           if (disliked !== response.data.disliked) {
@@ -57,7 +57,7 @@ function DislikeButton({
         }
         console.error(
           "Error Checking If Recipe Disliked -> from Frontend",
-          err
+          err,
         );
       }
     };
@@ -83,13 +83,13 @@ function DislikeButton({
     setLoading(true);
     try {
       const response = await axios.put(
-        `http://localhost:5000/api/users/recipe/dislike/${recipeId}`,
+        `https://chefconnect-backend-z065.onrender.com/api/users/recipe/dislike/${recipeId}`,
         {},
         {
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (response.status === 200) {
@@ -112,14 +112,13 @@ function DislikeButton({
         setError("Please Login to Dislike the Recipe Post.");
       } else if (err.response.status === 400) {
         setError(
-          err.response.data?.message || "You have already disliked this recipe."
+          err.response.data?.message ||
+            "You have already disliked this recipe.",
         );
       } else if (err.response.status === 404) {
         setError(err.response.data?.message || "Recipe not found.");
       } else {
-        setError(
-          err.response.data?.message || "An unexpected error occurred."
-        );
+        setError(err.response.data?.message || "An unexpected error occurred.");
       }
     } finally {
       setLoading(false);

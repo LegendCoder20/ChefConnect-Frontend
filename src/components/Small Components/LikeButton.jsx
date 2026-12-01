@@ -35,12 +35,12 @@ function LikeButton({
           return;
         }
         const response = await axios.get(
-          `http://localhost:5000/api/users/recipe/like/${recipeId}`,
+          `https://chefconnect-backend-z065.onrender.com/api/users/recipe/like/${recipeId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
             },
-          }
+          },
         );
         if (isMounted) {
           if (liked !== response.data.liked) {
@@ -80,13 +80,13 @@ function LikeButton({
     setLoading(true);
     try {
       const response = await axios.put(
-        `http://localhost:5000/api/users/recipe/like/${recipeId}`,
+        `https://chefconnect-backend-z065.onrender.com/api/users/recipe/like/${recipeId}`,
         {},
         {
           headers: {
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       if (response.status === 200) {
@@ -109,14 +109,12 @@ function LikeButton({
         setError("Please Login to Like the Recipe Post.");
       } else if (err.response.status === 400) {
         setError(
-          err.response.data?.message || "You have already liked this recipe."
+          err.response.data?.message || "You have already liked this recipe.",
         );
       } else if (err.response.status === 404) {
         setError(err.response.data?.message || "Recipe not found.");
       } else {
-        setError(
-          err.response.data?.message || "An unexpected error occurred."
-        );
+        setError(err.response.data?.message || "An unexpected error occurred.");
       }
     } finally {
       setLoading(false);
